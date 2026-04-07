@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "jobPreferences": {
+          "type": "object",
+          "properties": {
+            "field": { "type": "string" },
+            "skills": { "type": "array", "items": { "type": "string" } },
+            "jobType": { "type": "string" },
+            "location": { "type": "string" }
+          }
+        },
+        "resumeUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Scraped job listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "location": { "type": "string" },
+        "applyLink": { "type": "string" },
+        "description": { "type": "string" },
+        "skills": { "type": "array", "items": { "type": "string" } },
+        "source": { "type": "string", "description": "The website or platform where the job listing was scraped from" },
+        "scrapedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Tracked job application",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobId": { "type": "string" },
+        "status": { "type": "string", "enum": ["Applied", "Pending", "Rejected", "Interview"] },
+        "appliedAt": { "type": "string", "format": "date-time" },
+        "jobTitle": { "type": "string" },
+        "company": { "type": "string" }
+      }
+    },
+    "JobMatch": {
+      "title": "JobMatch",
+      "description": "AI-powered match results for a job and user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobId": { "type": "string" },
+        "score": { "type": "integer" },
+        "reasoning": { "type": "string" },
+        "matchedSkills": { "type": "array", "items": { "type": "string" } },
+        "missingSkills": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Alert": {
+      "title": "Alert",
+      "description": "Job alert notification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "company": { "type": "string" },
+        "score": { "type": "integer" },
+        "reasoning": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["sent", "failed"] }
+      }
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "A job bookmarked by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobId": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" },
+        "jobData": { "$ref": "Job" }
+      },
+      "required": ["userId", "jobId", "savedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/jobs/{jobId}": {
+      "schema": "Job",
+      "description": "Scraped job listings"
+    },
+    "/applications/{applicationId}": {
+      "schema": "Application",
+      "description": "User job applications"
+    },
+    "/jobMatches/{matchId}": {
+      "schema": "JobMatch",
+      "description": "AI-powered job matching results"
+    },
+    "/alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "Job alert notifications"
+    },
+    "/savedJobs/{savedJobId}": {
+      "schema": "SavedJob",
+      "description": "Jobs bookmarked by users"
+    }
+  }
+}

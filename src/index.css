@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+@import "shepherd.js/dist/css/shepherd.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #6366f1; /* Indigo 500 */
+  --color-brand-secondary: #8b5cf6; /* Violet 500 */
+  --color-brand-accent: #f43f5e; /* Rose 500 */
+  --color-bg-main: #0a0a0c;
+  --color-bg-card: #121214;
+  --color-bg-elevated: #1a1a1d;
+}
+
+/* Custom Shepherd Styles */
+.shepherd-element {
+  @apply bg-[#121214] border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl !max-w-md;
+}
+
+.shepherd-header {
+  @apply bg-white/5 p-4 rounded-t-2xl border-b border-white/5;
+}
+
+.shepherd-title {
+  @apply text-white font-black text-lg tracking-tight;
+}
+
+.shepherd-text {
+  @apply text-slate-400 p-6 text-base leading-relaxed;
+}
+
+.shepherd-footer {
+  @apply p-4 flex justify-end gap-3;
+}
+
+.shepherd-button {
+  @apply px-6 py-2.5 rounded-xl font-bold transition-all !m-0;
+}
+
+.shepherd-button-primary {
+  @apply bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20;
+}
+
+.shepherd-button-secondary {
+  @apply bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10;
+}
+
+.shepherd-cancel-icon {
+  @apply text-slate-500 hover:text-white transition-colors;
+}
+
+.shepherd-arrow:before {
+  @apply bg-[#121214] border border-white/10;
+}
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 263.4 70% 50.4%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 263.4 70% 50.4%;
+  }
+}
+
+body {
+  @apply bg-[#0a0a0c] text-slate-200 antialiased selection:bg-indigo-500/30 selection:text-indigo-200;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.glass-card {
+  @apply bg-white/[0.03] backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+.dark-card {
+  @apply bg-[#121214] border border-white/5 shadow-xl;
+}
+
+.input-dark {
+  @apply bg-white/[0.03] border border-white/5 text-white focus:border-indigo-500/50 focus:ring-8 focus:ring-indigo-500/10 transition-all outline-none rounded-2xl px-5 py-4;
+}
+
+.btn-primary {
+  @apply bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all shadow-lg shadow-indigo-500/20 disabled:opacity-50 active:scale-[0.98] rounded-2xl px-8 py-4;
+}
+
+.btn-secondary {
+  @apply bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold transition-all disabled:opacity-50 active:scale-[0.98] rounded-2xl px-8 py-4;
+}
+
+.btn-accent {
+  @apply bg-rose-600 hover:bg-rose-700 text-white font-bold transition-all shadow-lg shadow-rose-500/20 disabled:opacity-50 active:scale-[0.98] rounded-2xl px-8 py-4;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[#0a0a0c];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full border-4 border-[#0a0a0c] hover:bg-white/20 transition-colors;
+}
+
+/* Skeleton Shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  @apply bg-white/5 relative overflow-hidden rounded-lg;
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "AutoJob AI",
+  "description": "AI-powered job application automation and tracking platform with automated scraping and notifications.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

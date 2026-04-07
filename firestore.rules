@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Jobs collection (publicly readable for authenticated users, writable by admin/system)
+    match /jobs/{jobId} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Only system/admin via Admin SDK (not implemented here, but for safety)
+    }
+
+    // Applications collection
+    match /applications/{applicationId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Job Matches collection
+    match /jobMatches/{matchId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid);
+      allow write: if isAuthenticated() && (request.resource.data.userId == request.auth.uid);
+    }
+
+    // Alerts collection
+    match /alerts/{alertId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid);
+      allow write: if false; // Only system/backend can write
+    }
+
+    // Saved Jobs collection
+    match /savedJobs/{savedJobId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated() && (request.resource.data.userId == request.auth.uid);
+      allow delete: if isAuthenticated() && (resource.data.userId == request.auth.uid);
+    }
+  }
+}
